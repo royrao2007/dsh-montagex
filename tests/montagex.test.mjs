@@ -64,12 +64,13 @@ test('package metadata declares dsh bundle and dsh-plugin topic', async () => {
   for (const name of [
     '@deepseek-ai/dsh-client-connection',
     '@deepseek-ai/dsh-client-ui-settings',
-    '@deepseek-ai/dsh-client-ui-settings-plugins',
     '@deepseek-ai/dsh-client-ui-commands',
     '@deepseek-ai/dsh-api-remotes',
   ]) {
     assert.ok(pkg.dsh.client.inject.includes(name), name)
   }
+  // Removed in DSH 0.2.2-rc.3 (Settings → Built-in plugins); must stay out.
+  assert.equal(pkg.dsh.client.inject.includes('@deepseek-ai/dsh-client-ui-settings-plugins'), false)
   const readme = await readFile(join(root, 'README.md'), 'utf8').catch(() => '')
   assert.match(readme, /dsh-plugin/)
   // The README must state the DSH requirement this manifest declares

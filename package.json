@@ -1,6 +1,6 @@
 {
   "name": "dsh-montagex",
-  "version": "0.2.12",
+  "version": "0.2.13",
   "description": "MontageX: a full-pipeline AI video production harness for DeepSeek Harness — brief triage, shot planning, storyboard, image/video/audio generation, an infinite shot canvas, and local ffmpeg editing, grading, subtitles and QC, plus team collaboration. MontageX：面向 DeepSeek Harness 的导演全流程 AI 视频制作插件，覆盖需求分诊、镜头排期、分镜、图像/视频/音频生成、无限分镜画布、本地 ffmpeg 剪辑与确定性质检，并内置团队协作。",
   "type": "module",
   "main": "lib/index.js",
@@ -69,7 +69,6 @@
       "inject": [
         "@deepseek-ai/dsh-client-connection",
         "@deepseek-ai/dsh-client-ui-settings",
-        "@deepseek-ai/dsh-client-ui-settings-plugins",
         "@deepseek-ai/dsh-client-ui-commands",
         "@deepseek-ai/dsh-api-remotes"
       ]
@@ -80,7 +79,7 @@
     "@deepseek-ai/dsh-skill": "*",
     "@deepseek-ai/dsh-system-prompt": "*",
     "@deepseek-ai/dsh-tools": "^0.2.2-rc.5",
-    "@deepseek-ai/schemastery": "^3.19.0 || ~3.20.0-alpha.1"
+    "@deepseek-ai/schemastery": "^3.19.0 || ~3.20.0"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/dsh-skill": {
@@ -102,7 +101,7 @@
   "devDependencies": {
     "@deepseek-ai/cordis": "^4.1.0",
     "@deepseek-ai/dsh-tools": "^0.2.2-rc.5",
-    "@deepseek-ai/schemastery": "^3.20.0-alpha.1",
+    "@deepseek-ai/schemastery": "^3.19.0 || ~3.20.0",
     "@types/node": "^22.20.1",
     "@types/react": "^18.3.31",
     "@types/three": "^0.185.4",
@@ -113,7 +112,7 @@
   },
   "engines": {
     "node": "^24.22.3 || >=26.13.1",
-    "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+    "dsh": ">=0.2.2-rc.5 <0.4.0-0"
   },
   "license": "SEE LICENSE IN NOTICE",
   "dependencies": {

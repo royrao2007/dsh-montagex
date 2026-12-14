@@ -2,6 +2,19 @@
 
 本文件记录 dsh-montagex 的用户可见变更。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [0.2.13] - 2026-12-15
+
+### Changed
+
+- **兼容 DSH `0.3.0-rc.2`**：`engines.dsh` 从 `>=0.2.2-rc.5 <0.3.0-0` 放宽到 `>=0.2.2-rc.5 <0.4.0-0`，同一份产物覆盖现网 `0.2.2-rc.5`、`0.2.3-alpha.x` 与 `0.3.0-rc.2`。按官方升级索引逐条核对 `0.2.2-rc.5 → 0.3.0-rc.2`：插件未使用被移除的 `ctx.sessionQuery.inspectSession`、`ctx.rewind`、`list_agents`、内置 office 技能；`systemPrompt.section()`、`ctx.configForms`、`settings.section` 三条在用的接缝均未变。
+- **移除已删除的客户端包**：`package.json` 的 `dsh.client.inject` 去掉 `@deepseek-ai/dsh-client-ui-settings-plugins`（DSH 0.2.2-rc.3 起删除，0.3.0-rc.2 不再提供），保留仍存在的 `dsh-client-connection`、`dsh-client-ui-settings`、`dsh-client-ui-commands`、`dsh-api-remotes`。
+- **schemastery 对齐 0.3.0-rc.2 的 `~3.20.0`**：peer 由 `^3.19.0 || ~3.20.0-alpha.1` 改为 `^3.19.0 || ~3.20.0`，dev 安装 `3.20.0` 并在此版本下跑通全量测试。
+- **Node 门禁**：`engines.node` 保持 `^24.22.3 || >=26.13.1`（0.3.0-rc.2 的 `engines.node` 与之一致），README 的 Node 要求此前停留在 `≥24.9.0`，已同步。
+
+### Release
+
+- 发布 **GitHub Release v0.2.13** 与 npm `dsh-montagex@0.2.13`。
+
 ## [0.2.12] - 2026-11-27
 
 ### Added
